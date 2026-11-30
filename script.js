@@ -221,6 +221,17 @@ function validateConfirmPassword() {
 
     }
 
+    // Check if the original password is valid
+    else if (!validatePassword()) {
+
+        showError(customConfirmInputPasswordInput,
+            customConfirmPasswordInputError,
+            "Please enter a valid password before confirming it.");
+
+        return false;
+
+    }
+
     // Check if both passwords match
     else if (customConfirmInputPasswordInput.value !==
         customPasswordInput.value) {
