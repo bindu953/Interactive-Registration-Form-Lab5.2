@@ -104,33 +104,33 @@ button[type="submit"]:hover {
 
 /* Style registration error summary */
 #errorSummary {
-    background-color: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
-    border-radius: 5px;
-    padding: 12px;
-    margin-top: 15px;
-    font-size: 14px;
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 5px;
+  padding: 12px;
+  margin-top: 15px;
+  font-size: 14px;
 }
 
 /* Style error summary heading */
 #errorSummary p {
-    font-weight: bold;
-    margin: 0 0 10px;
+  font-weight: bold;
+  margin: 0 0 10px;
 }
 
 /* Style error summary list */
 #errorSummary ul {
-    margin: 0;
-    padding-left: 20px;
+  margin: 0;
+  padding-left: 20px;
 }
 
 /* Add spacing between error messages */
 #errorSummary li {
-    margin-bottom: 5px;
+  margin-bottom: 5px;
 }
 
 /* Hide error summary when empty */
 #errorSummary:empty {
-    display: none;
+  display: none;
 }
