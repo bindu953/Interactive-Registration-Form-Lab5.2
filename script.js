@@ -255,7 +255,7 @@ function validateConfirmPassword() {
 
 
 // Validate username when leaving the field
-customUserNameInput.addEventListener("blur",validateUsername)
+customUserNameInput.addEventListener("blur", validateUsername)
 
 
 // Validate email while typing
@@ -346,7 +346,7 @@ function loadUsername() {
 
 
 // Function to reset registration form
-function resetRegistrationForm() {    
+function resetRegistrationForm() {
 
     // Reset all form fields
     customForm.reset()
