@@ -84,3 +84,17 @@ button[type="submit"]:hover {
   background-color: #2980b9;
 }
 
+/* Style registration success message */
+#successMessage {
+    color: green;
+    font-weight: bold;
+    text-align: center;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+/* Hide success message when empty */
+#successMessage:empty {
+    display: none;
+}
+
