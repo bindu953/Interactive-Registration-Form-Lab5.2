@@ -101,3 +101,36 @@ button[type="submit"]:hover {
 #successMessage:empty {
   display: none;
 }
+
+/* Style registration error summary */
+#errorSummary {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Style error summary heading */
+#errorSummary p {
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+/* Style error summary list */
+#errorSummary ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* Add spacing between error messages */
+#errorSummary li {
+    margin-bottom: 5px;
+}
+
+/* Hide error summary when empty */
+#errorSummary:empty {
+    display: none;
+}

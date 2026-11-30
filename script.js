@@ -15,6 +15,9 @@ const customEmailError = document.getElementById("emailError");
 // Select success message element
 const successMessage = document.getElementById("successMessage");
 
+// Select error summary element
+const errorSummary = document.getElementById("errorSummary");
+
 // Select the registration form
 const customForm = document.getElementById("registrationForm");
 
@@ -323,10 +326,14 @@ customPasswordInput.addEventListener("blur", function () {
 customConfirmInputPasswordInput.addEventListener("blur", validateConfirmPassword)
 
 
-// Clear previous success message when the form is edited
+// Clear previous status messages when the form is edited
 customForm.addEventListener("input", function () {
 
+    // Clear previous success message
     successMessage.textContent = "";
+
+    // Clear previous error summary
+    errorSummary.textContent = "";
 
 });
 
@@ -382,8 +389,78 @@ function resetRegistrationForm() {
     customPasswordError.textContent = ""
     customConfirmPasswordInputError.textContent = ""
 
+    // Clear registration error summary
+    errorSummary.textContent = "";
+
 }
 
+// Function to display a summary of validation errors
+function showErrorSummary() {
+
+    // Clear previous error summary
+    errorSummary.textContent = "";
+
+    // Create an array to store error messages
+    const errors = [];
+
+    // Add username error if invalid
+    if (!customUserNameInput.validity.valid) {
+
+        errors.push(customUserNameError.textContent);
+
+    }
+
+    // Add email error if invalid
+    if (!customEmailInput.validity.valid) {
+
+        errors.push(customEmailError.textContent);
+
+    }
+
+    // Add password error if invalid
+    if (!customPasswordInput.validity.valid) {
+
+        errors.push(customPasswordError.textContent);
+
+    }
+
+    // Add confirm password error if invalid
+    if (!customConfirmInputPasswordInput.validity.valid) {
+
+        errors.push(customConfirmPasswordInputError.textContent);
+
+    }
+
+    // Display summary if there are errors
+    if (errors.length > 0) {
+
+        // Create error summary heading
+        const summaryHeading = document.createElement("p");
+
+        summaryHeading.textContent =
+            `Registration failed! Please correct the following ${errors.length} error(s):`;
+
+        // Create an unordered list
+        const errorList = document.createElement("ul");
+
+        // Create a list item for each error message
+        errors.forEach(function (error) {
+
+            const listItem = document.createElement("li");
+
+            listItem.textContent = error;
+
+            errorList.appendChild(listItem);
+
+        });
+
+        // Append heading and list to error summary
+        errorSummary.appendChild(summaryHeading);
+        errorSummary.appendChild(errorList);
+
+    }
+
+}
 
 // Handle registration form submission
 customForm.addEventListener("submit", function (event) {
@@ -393,6 +470,9 @@ customForm.addEventListener("submit", function (event) {
 
     // Clear previous success message
     successMessage.textContent = "";
+
+    // Clear previous error summary
+    errorSummary.textContent = "";
 
     // Perform final validation on all input fields
     const isUsernameValid = validateUsername();
@@ -420,6 +500,9 @@ customForm.addEventListener("submit", function (event) {
         successMessage.textContent = "Registration successful!";
 
     } else {
+
+        // Display summary of all validation errors
+        showErrorSummary();
 
         // Focus on the first invalid input field
         if (!isUsernameValid) {
