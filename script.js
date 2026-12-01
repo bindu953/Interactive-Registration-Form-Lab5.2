@@ -3,7 +3,7 @@
 // Select input fields
 const userNameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
-const confirmInputPasswordInput = document.getElementById("confirmPassword");
+const confirmPasswordInput = document.getElementById("confirmPassword");
 const emailInput = document.getElementById("email");
 
 // Select error message elements
@@ -31,6 +31,9 @@ function initializeValidation() {
 
     // Assign validation properties to email
     emailInput.required = true;
+    // Assign email validation pattern
+    emailInput.pattern = "[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}";
+
 
     // Assign validation properties to password
     passwordInput.required = true;
@@ -38,7 +41,7 @@ function initializeValidation() {
     passwordInput.pattern = "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}";
 
     // Assign validation properties to confirm password
-    confirmInputPasswordInput.required = true;
+    confirmPasswordInput.required = true;
 
 }
 
@@ -145,6 +148,16 @@ function validateEmail() {
 
     }
 
+    // Check email regular expression pattern
+    else if (emailInput.validity.patternMismatch) {
+
+        showError(emailInput, emailError,
+            "Email must follow a valid format, such as name@example.com.");
+
+        return false;
+
+    }
+
     // Clear error if email is valid
     else {
 
@@ -211,12 +224,12 @@ function validatePassword() {
 function validateConfirmPassword() {
 
     // Clear previous custom validation error
-    confirmInputPasswordInput.setCustomValidity("");
+    confirmPasswordInput.setCustomValidity("");
 
     // Check if confirm password is empty
-    if (confirmInputPasswordInput.validity.valueMissing) {
+    if (confirmPasswordInput.validity.valueMissing) {
 
-        showError(confirmInputPasswordInput,
+        showError(confirmPasswordInput,
             confirmPasswordError,
             "Please confirm your password.");
 
@@ -227,7 +240,7 @@ function validateConfirmPassword() {
     // Check if the original password is valid
     else if (!validatePassword()) {
 
-        showError(confirmInputPasswordInput,
+        showError(confirmPasswordInput,
             confirmPasswordError,
             "Please enter a valid password before confirming it.");
 
@@ -236,10 +249,10 @@ function validateConfirmPassword() {
     }
 
     // Check if both passwords match
-    else if (confirmInputPasswordInput.value !==
+    else if (confirmPasswordInput.value !==
         passwordInput.value) {
 
-        showError(confirmInputPasswordInput,
+        showError(confirmPasswordInput,
             confirmPasswordError,
             "Passwords do not match.");
 
@@ -250,7 +263,7 @@ function validateConfirmPassword() {
     // Clear error if both passwords match
     else {
 
-        clearError(confirmInputPasswordInput,
+        clearError(confirmPasswordInput,
             confirmPasswordError);
 
         return true;
@@ -305,7 +318,7 @@ passwordInput.addEventListener("blur", function () {
     validatePassword();
 
     // Revalidate confirm password if already entered
-    if (confirmInputPasswordInput.value !== "") {
+    if (confirmPasswordInput.value !== "") {
 
         validateConfirmPassword();
 
@@ -323,7 +336,7 @@ passwordInput.addEventListener("blur", function () {
 
 
 // Validate confirm password when leaving the field
-confirmInputPasswordInput.addEventListener("blur", validateConfirmPassword)
+confirmPasswordInput.addEventListener("blur", validateConfirmPassword)
 
 
 // Clear previous status messages when the form is edited
@@ -375,13 +388,13 @@ function resetRegistrationForm() {
     userNameInput.classList.remove("valid", "invalid")
     emailInput.classList.remove("valid", "invalid")
     passwordInput.classList.remove("valid", "invalid")
-    confirmInputPasswordInput.classList.remove("valid", "invalid")
+    confirmPasswordInput.classList.remove("valid", "invalid")
 
     // Clear custom validation errors
     userNameInput.setCustomValidity("")
     emailInput.setCustomValidity("")
     passwordInput.setCustomValidity("")
-    confirmInputPasswordInput.setCustomValidity("")
+    confirmPasswordInput.setCustomValidity("")
 
     // Clear error messages
     userNameError.textContent = ""
@@ -425,7 +438,7 @@ function showErrorSummary() {
     }
 
     // Add confirm password error if invalid
-    if (!confirmInputPasswordInput.validity.valid) {
+    if (!confirmPasswordInput.validity.valid) {
 
         errors.push(confirmPasswordError.textContent);
 
@@ -519,7 +532,7 @@ registrationForm.addEventListener("submit", function (event) {
 
         } else if (!isConfirmPasswordValid) {
 
-            confirmInputPasswordInput.focus();
+            confirmPasswordInput.focus();
 
         }
 

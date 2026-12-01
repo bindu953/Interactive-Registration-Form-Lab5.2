@@ -18,6 +18,8 @@ After successful registration, the application saves the username in localStorag
 - Red borders for invalid input fields.
 - Green borders for valid input fields.
 - Username and email validation.
+- Email validation using a custom regular expression.
+- Validation of email format using typeMismatch and patternMismatch.
 - Password length and complexity validation.
 - Password and confirm password matching.
 - Validation of the original password before confirming it.
@@ -67,7 +69,7 @@ interactive-registration-form/
 | Input Field | Validation Requirements |
 |---|---|
 | Username | Required, minimum 3 characters, and cannot contain only spaces. |
-| Email | Required and must follow a valid email format. |
+| Email | Required, must follow a valid email format and satisfy the custom regular expression pattern.  |
 | Password | Required, minimum 8 characters, at least one uppercase letter, one lowercase letter, and one number. |
 | Confirm Password | Required, original password must be valid, and both passwords must match. |
 
@@ -100,7 +102,7 @@ interactive-registration-form/
 | `showError()` | Displays an error message, sets custom validity, and adds invalid styling. |
 | `clearError()` | Clears error messages and custom validity and adds valid styling. |
 | `validateUsername()` | Validates the username and its minimum length. |
-| `validateEmail()` | Validates the email address and its format. |
+| `validateEmail()` | Checks whether the email is empty, follows the built-in email format, and satisfies the custom regular expression pattern. |
 | `validatePassword()` | Validates password length and complexity. |
 | `validateConfirmPassword()` | Checks whether the original password is valid and both passwords match. |
 | `showErrorSummary()` | Collects and displays validation errors during unsuccessful registration. |
@@ -141,11 +143,12 @@ of the application.
 
 | Test Input | Expected Result |
 |---|---|
-| Empty email | Required email error is displayed. |
-| test@ | Invalid email error is displayed. |
-| test.com | Invalid email error is displayed. |
-| @example.com | Invalid email error is displayed. |
-| student@example.com | Email is accepted. |
+| student@gmail | Invalid email pattern. |
+| student@gmail.c | Invalid domain extension. |
+| student@gmail.123 | Invalid domain extension. |
+| student@@gmail.com | Invalid email format. |
+| student@gmail..com | Invalid email format. |
+| student123@gmail.com | Email is accepted. |
 
 ### 3. Password Validation
 
@@ -305,6 +308,19 @@ directly in HTML, I dynamically assigned properties such as
 I used the Constraint Validation API to check properties such as
 `valueMissing`, `tooShort`, `typeMismatch`, and `patternMismatch`.
 
+I also added a regular expression pattern to the email field
+using JavaScript. Although HTML5 provides built-in email validation
+through typeMismatch, it may accept email addresses without a
+domain extension.
+
+I used patternMismatch to enforce a more specific email format,
+including the @ symbol, a domain name, and a domain extension
+containing at least two letters.
+
+This helped me understand how regular expressions can be combined
+with the Constraint Validation API to provide additional control
+over form validation.
+
 JavaScript-based validation gave me more control over additional
 requirements, such as checking usernames containing only spaces,
 validating password matching, and displaying custom error messages.
@@ -344,8 +360,7 @@ I also learned that localStorage may be unavailable due to browser
 restrictions or storage limits. Handling these situations using
 `try...catch` would be a useful future improvement.
 
-### 4. Describe a challenge you faced in implementing the real-time
-validation and how you solved it.
+### 4. Describe a challenge you faced in implementing the real-time validation and how you solved it.
 
 One challenge I faced was understanding the difference between
 the `input` and `blur` events. The `input` event provides validation
