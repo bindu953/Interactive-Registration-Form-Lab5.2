@@ -1,16 +1,16 @@
 // Lab 2: Interactive User Registration Form
 
 // Select input fields
-const customUserNameInput = document.getElementById("username");
-const customPasswordInput = document.getElementById("password");
-const customConfirmInputPasswordInput = document.getElementById("confirmPassword");
-const customEmailInput = document.getElementById("email");
+const userNameInput = document.getElementById("username");
+const passwordInput = document.getElementById("password");
+const confirmInputPasswordInput = document.getElementById("confirmPassword");
+const emailInput = document.getElementById("email");
 
 // Select error message elements
-const customUserNameError = document.getElementById("usernameError");
-const customPasswordError = document.getElementById("passwordError");
-const customConfirmPasswordInputError = document.getElementById("confirmPasswordError");
-const customEmailError = document.getElementById("emailError");
+const userNameError = document.getElementById("usernameError");
+const passwordError = document.getElementById("passwordError");
+const confirmPasswordError = document.getElementById("confirmPasswordError");
+const emailError = document.getElementById("emailError");
 
 // Select success message element
 const successMessage = document.getElementById("successMessage");
@@ -19,26 +19,26 @@ const successMessage = document.getElementById("successMessage");
 const errorSummary = document.getElementById("errorSummary");
 
 // Select the registration form
-const customForm = document.getElementById("registrationForm");
+const registrationForm = document.getElementById("registrationForm");
 
 
 // Function to assign validation properties to input fields
 function initializeValidation() {
 
     // Assign validation properties to username
-    customUserNameInput.required = true;
-    customUserNameInput.minLength = 3;
+    userNameInput.required = true;
+    userNameInput.minLength = 3;
 
     // Assign validation properties to email
-    customEmailInput.required = true;
+    emailInput.required = true;
 
     // Assign validation properties to password
-    customPasswordInput.required = true;
-    customPasswordInput.minLength = 8;
-    customPasswordInput.pattern = "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}";
+    passwordInput.required = true;
+    passwordInput.minLength = 8;
+    passwordInput.pattern = "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}";
 
     // Assign validation properties to confirm password
-    customConfirmInputPasswordInput.required = true;
+    confirmInputPasswordInput.required = true;
 
 }
 
@@ -83,13 +83,13 @@ function clearError(inputElement, errorElement) {
 function validateUsername() {
 
     // Clear previous custom validation error
-    customUserNameInput.setCustomValidity("");
+    userNameInput.setCustomValidity("");
 
     // Check if username is empty or contains only spaces
-    if (customUserNameInput.validity.valueMissing ||
-        customUserNameInput.value.trim() === "") {
+    if (userNameInput.validity.valueMissing ||
+        userNameInput.value.trim() === "") {
 
-        showError(customUserNameInput, customUserNameError,
+        showError(userNameInput, userNameError,
             "Username is required.");
 
         return false;
@@ -97,11 +97,11 @@ function validateUsername() {
     }
 
     // Check minimum username length
-    else if (customUserNameInput.validity.tooShort ||
-        customUserNameInput.value.trim().length < customUserNameInput.minLength) {
+    else if (userNameInput.validity.tooShort ||
+        userNameInput.value.trim().length < userNameInput.minLength) {
 
-        showError(customUserNameInput, customUserNameError,
-            `Username must be at least ${customUserNameInput.minLength} characters long.`);
+        showError(userNameInput, userNameError,
+            `Username must be at least ${userNameInput.minLength} characters long.`);
 
         return false;
 
@@ -110,7 +110,7 @@ function validateUsername() {
     // Clear error if username is valid
     else {
 
-        clearError(customUserNameInput, customUserNameError);
+        clearError(userNameInput, userNameError);
 
         return true;
 
@@ -123,12 +123,12 @@ function validateUsername() {
 function validateEmail() {
 
     // Clear previous custom validation error
-    customEmailInput.setCustomValidity("");
+    emailInput.setCustomValidity("");
 
     // Check if email is empty
-    if (customEmailInput.validity.valueMissing) {
+    if (emailInput.validity.valueMissing) {
 
-        showError(customEmailInput, customEmailError,
+        showError(emailInput, emailError,
             "We need your email address to contact you!");
 
         return false;
@@ -136,9 +136,9 @@ function validateEmail() {
     }
 
     // Check if email format is invalid
-    else if (customEmailInput.validity.typeMismatch) {
+    else if (emailInput.validity.typeMismatch) {
 
-        showError(customEmailInput, customEmailError,
+        showError(emailInput, emailError,
             "Please enter a valid email address, for example, name@example.com.");
 
         return false;
@@ -148,7 +148,7 @@ function validateEmail() {
     // Clear error if email is valid
     else {
 
-        clearError(customEmailInput, customEmailError);
+        clearError(emailInput, emailError);
 
         return true;
 
@@ -161,12 +161,12 @@ function validateEmail() {
 function validatePassword() {
 
     // Clear previous custom validation error
-    customPasswordInput.setCustomValidity("");
+    passwordInput.setCustomValidity("");
 
     // Check if password is empty
-    if (customPasswordInput.validity.valueMissing) {
+    if (passwordInput.validity.valueMissing) {
 
-        showError(customPasswordInput, customPasswordError,
+        showError(passwordInput, passwordError,
             "Password is required.");
 
         return false;
@@ -174,20 +174,20 @@ function validatePassword() {
     }
 
     // Check minimum password length
-    else if (customPasswordInput.validity.tooShort ||
-        customPasswordInput.value.length < customPasswordInput.minLength) {
+    else if (passwordInput.validity.tooShort ||
+        passwordInput.value.length < passwordInput.minLength) {
 
-        showError(customPasswordInput, customPasswordError,
-            `Password must be at least ${customPasswordInput.minLength} characters long.`);
+        showError(passwordInput, passwordError,
+            `Password must be at least ${passwordInput.minLength} characters long.`);
 
         return false;
 
     }
 
     // Check password pattern
-    else if (customPasswordInput.validity.patternMismatch) {
+    else if (passwordInput.validity.patternMismatch) {
 
-        showError(customPasswordInput, customPasswordError,
+        showError(passwordInput, passwordError,
             "Password must include an uppercase letter, " +
             "a lowercase letter, and a number.");
 
@@ -198,7 +198,7 @@ function validatePassword() {
     // Clear error if password is valid
     else {
 
-        clearError(customPasswordInput, customPasswordError);
+        clearError(passwordInput, passwordError);
 
         return true;
 
@@ -211,13 +211,13 @@ function validatePassword() {
 function validateConfirmPassword() {
 
     // Clear previous custom validation error
-    customConfirmInputPasswordInput.setCustomValidity("");
+    confirmInputPasswordInput.setCustomValidity("");
 
     // Check if confirm password is empty
-    if (customConfirmInputPasswordInput.validity.valueMissing) {
+    if (confirmInputPasswordInput.validity.valueMissing) {
 
-        showError(customConfirmInputPasswordInput,
-            customConfirmPasswordInputError,
+        showError(confirmInputPasswordInput,
+            confirmPasswordError,
             "Please confirm your password.");
 
         return false;
@@ -227,8 +227,8 @@ function validateConfirmPassword() {
     // Check if the original password is valid
     else if (!validatePassword()) {
 
-        showError(customConfirmInputPasswordInput,
-            customConfirmPasswordInputError,
+        showError(confirmInputPasswordInput,
+            confirmPasswordError,
             "Please enter a valid password before confirming it.");
 
         return false;
@@ -236,11 +236,11 @@ function validateConfirmPassword() {
     }
 
     // Check if both passwords match
-    else if (customConfirmInputPasswordInput.value !==
-        customPasswordInput.value) {
+    else if (confirmInputPasswordInput.value !==
+        passwordInput.value) {
 
-        showError(customConfirmInputPasswordInput,
-            customConfirmPasswordInputError,
+        showError(confirmInputPasswordInput,
+            confirmPasswordError,
             "Passwords do not match.");
 
         return false;
@@ -250,8 +250,8 @@ function validateConfirmPassword() {
     // Clear error if both passwords match
     else {
 
-        clearError(customConfirmInputPasswordInput,
-            customConfirmPasswordInputError);
+        clearError(confirmInputPasswordInput,
+            confirmPasswordError);
 
         return true;
 
@@ -269,7 +269,7 @@ function validateConfirmPassword() {
 
 
 // Validate username when leaving the field
-customUserNameInput.addEventListener("blur", validateUsername)
+userNameInput.addEventListener("blur", validateUsername)
 
 
 // Validate email while typing
@@ -281,7 +281,7 @@ customUserNameInput.addEventListener("blur", validateUsername)
 
 
 // Validate email when leaving the field
-customEmailInput.addEventListener("blur", validateEmail)
+emailInput.addEventListener("blur", validateEmail)
 
 
 // Validate password while typing
@@ -300,12 +300,12 @@ customEmailInput.addEventListener("blur", validateEmail)
 
 
 // Validate password when leaving the field
-customPasswordInput.addEventListener("blur", function () {
+passwordInput.addEventListener("blur", function () {
 
     validatePassword();
 
     // Revalidate confirm password if already entered
-    if (customConfirmInputPasswordInput.value !== "") {
+    if (confirmInputPasswordInput.value !== "") {
 
         validateConfirmPassword();
 
@@ -323,11 +323,11 @@ customPasswordInput.addEventListener("blur", function () {
 
 
 // Validate confirm password when leaving the field
-customConfirmInputPasswordInput.addEventListener("blur", validateConfirmPassword)
+confirmInputPasswordInput.addEventListener("blur", validateConfirmPassword)
 
 
 // Clear previous status messages when the form is edited
-customForm.addEventListener("input", function () {
+registrationForm.addEventListener("input", function () {
 
     // Clear previous success message
     successMessage.textContent = "";
@@ -342,7 +342,7 @@ customForm.addEventListener("input", function () {
 function saveUsername() {
 
     localStorage.setItem("username",
-        customUserNameInput.value.trim());
+        userNameInput.value.trim());
 
 }
 
@@ -356,7 +356,7 @@ function loadUsername() {
     // Pre-fill username if saved data exists
     if (savedUsername !== null) {
 
-        customUserNameInput.value = savedUsername;
+        userNameInput.value = savedUsername;
 
     }
 
@@ -367,27 +367,27 @@ function loadUsername() {
 function resetRegistrationForm() {
 
     // Reset all form fields
-    customForm.reset()
+    registrationForm.reset()
 
     loadUsername()
 
     // Remove validation styling
-    customUserNameInput.classList.remove("valid", "invalid")
-    customEmailInput.classList.remove("valid", "invalid")
-    customPasswordInput.classList.remove("valid", "invalid")
-    customConfirmInputPasswordInput.classList.remove("valid", "invalid")
+    userNameInput.classList.remove("valid", "invalid")
+    emailInput.classList.remove("valid", "invalid")
+    passwordInput.classList.remove("valid", "invalid")
+    confirmInputPasswordInput.classList.remove("valid", "invalid")
 
     // Clear custom validation errors
-    customUserNameInput.setCustomValidity("")
-    customEmailInput.setCustomValidity("")
-    customPasswordInput.setCustomValidity("")
-    customConfirmInputPasswordInput.setCustomValidity("")
+    userNameInput.setCustomValidity("")
+    emailInput.setCustomValidity("")
+    passwordInput.setCustomValidity("")
+    confirmInputPasswordInput.setCustomValidity("")
 
     // Clear error messages
-    customUserNameError.textContent = ""
-    customEmailError.textContent = ""
-    customPasswordError.textContent = ""
-    customConfirmPasswordInputError.textContent = ""
+    userNameError.textContent = ""
+    emailError.textContent = ""
+    passwordError.textContent = ""
+    confirmPasswordError.textContent = ""
 
     // Clear registration error summary
     errorSummary.textContent = "";
@@ -404,30 +404,30 @@ function showErrorSummary() {
     const errors = [];
 
     // Add username error if invalid
-    if (!customUserNameInput.validity.valid) {
+    if (!userNameInput.validity.valid) {
 
-        errors.push(customUserNameError.textContent);
+        errors.push(userNameError.textContent);
 
     }
 
     // Add email error if invalid
-    if (!customEmailInput.validity.valid) {
+    if (!emailInput.validity.valid) {
 
-        errors.push(customEmailError.textContent);
+        errors.push(emailError.textContent);
 
     }
 
     // Add password error if invalid
-    if (!customPasswordInput.validity.valid) {
+    if (!passwordInput.validity.valid) {
 
-        errors.push(customPasswordError.textContent);
+        errors.push(passwordError.textContent);
 
     }
 
     // Add confirm password error if invalid
-    if (!customConfirmInputPasswordInput.validity.valid) {
+    if (!confirmInputPasswordInput.validity.valid) {
 
-        errors.push(customConfirmPasswordInputError.textContent);
+        errors.push(confirmPasswordError.textContent);
 
     }
 
@@ -463,7 +463,7 @@ function showErrorSummary() {
 }
 
 // Handle registration form submission
-customForm.addEventListener("submit", function (event) {
+registrationForm.addEventListener("submit", function (event) {
 
     // Prevent default form submission
     event.preventDefault();
@@ -481,7 +481,7 @@ customForm.addEventListener("submit", function (event) {
     const isConfirmPasswordValid = validateConfirmPassword();
 
     // Check overall form validity
-    const isFormValid = customForm.checkValidity();
+    const isFormValid = registrationForm.checkValidity();
 
     // Check whether all fields are valid
     if (isFormValid &&
@@ -507,19 +507,19 @@ customForm.addEventListener("submit", function (event) {
         // Focus on the first invalid input field
         if (!isUsernameValid) {
 
-            customUserNameInput.focus();
+            userNameInput.focus();
 
         } else if (!isEmailValid) {
 
-            customEmailInput.focus();
+            emailInput.focus();
 
         } else if (!isPasswordValid) {
 
-            customPasswordInput.focus();
+            passwordInput.focus();
 
         } else if (!isConfirmPasswordValid) {
 
-            customConfirmInputPasswordInput.focus();
+            confirmInputPasswordInput.focus();
 
         }
 
